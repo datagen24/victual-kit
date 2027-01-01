@@ -141,13 +141,14 @@ struct GeneratedSpecTests {
         #expect(decoded.hasChilds == true)
 
         let capabilities = Data(
-            #"{"key_type": "mcp", "read_only": true, "permissions": []}"#.utf8
+            """
+            {"key_type":"mcp","read_only":true,"scoped":false,
+             "permissions":[],"user_permissions":[]}
+            """.utf8
         )
-        #expect(
-            try decoder.decode(
-                Components.Schemas.CurrentUserCapabilities.self, from: capabilities
-            ).readOnly == true
-        )
+        let key = try decoder.decode(Components.Schemas.CurrentUserCapabilities.self, from: capabilities)
+        #expect(key.readOnly)
+        #expect(key.permissions.isEmpty)
     }
 
     /// A union with a `null` member on an optional property generates.

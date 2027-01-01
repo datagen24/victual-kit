@@ -52,7 +52,7 @@ struct CatalogReadTests {
 
     @Test("Product locations read the stock route")
     func productLocations() async throws {
-        let body = #"[{"id": 1, "product_id": 17, "amount": 3, "location_id": 9, "location_name": "Organizer"}]"#
+        let body = #"[{"id": 1, "product_id": 17, "amount": 3, "location_id": 9, "location_name": "Organizer", "location_is_freezer": 0}]"#
         let transport = StubTransport(status: 200, json: body)
         let rows = try await VictualClient.stubbed(transport).productLocations(productID: 17)
         #expect(rows == [ProductLocation(locationID: 9, name: "Organizer")])

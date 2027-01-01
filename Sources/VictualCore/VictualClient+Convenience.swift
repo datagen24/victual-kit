@@ -32,6 +32,8 @@ extension VictualClient {
                     databaseEngine: payload.databaseEngine,
                     stockBookingIdempotency: idempotency
                 )
+            case .badRequest(let response):
+                throw VictualError.badRequest(message: try? response.body.json.errorMessage)
             case .unauthorized:
                 throw VictualError.unauthorized
             case .forbidden(let response):

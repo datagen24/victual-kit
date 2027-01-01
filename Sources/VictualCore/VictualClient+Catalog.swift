@@ -117,7 +117,8 @@ extension VictualClient {
             switch output {
             case .ok(let response):
                 return try response.body.json.compactMap { row in
-                    guard let id = row.locationId else { return nil }
+                    // Newer documents require the ID. Older bindings allow it to be absent.
+                    guard let id = row.locationId as Int? else { return nil }
                     return ProductLocation(locationID: id, name: row.locationName ?? "")
                 }
             case .badRequest(let response):

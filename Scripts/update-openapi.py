@@ -382,6 +382,44 @@ def lint(document: dict) -> list[str]:
     return findings
 
 
+def client_compatibility(document: dict) -> list[str]:
+    """Keep the typed reads usable across the 0.5.3 and 0.6.0 contracts."""
+    changes = []
+    paths = document["paths"]
+    error = {"schema": {"$ref": "#/components/schemas/ApiError"}}
+    # Newer servers can reject mixed credentials before dispatch. Keep any
+    # operation-specific response supplied upstream, including its headers.
+    for path in ("/system/info", "/system/db-changed-time", "/stock",
+                 "/stock/volatile", "/labels/resolve/{code}"):
+        responses = paths[path]["get"]["responses"]
+        if "400" not in responses:
+            responses["400"] = {
+                "description": "The request supplied incompatible credentials.",
+                "content": {"application/json": error},
+            }
+            changes.append(f"GET {path} 400")
+
+    unavailable = document["components"]["responses"]["SchemaUnavailable"]["content"]
+    if "application/json" not in unavailable:
+        unavailable["application/json"] = error
+        changes.append("SchemaUnavailable application/json")
+
+    # Old servers can omit these fields. Keep unrelated required fields strict.
+    info = paths["/system/info"]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+    capabilities = document["components"]["schemas"]["CurrentUserCapabilities"]
+    for name, schema, optional in (
+        ("SystemInfo", info, ("victual_version", "db_version", "client", "stock_booking_idempotency")),
+        ("CurrentUserCapabilities", capabilities, ("scoped", "user_permissions")),
+    ):
+        for field in optional:
+            if field in schema.get("required", []):
+                schema["required"].remove(field)
+                changes.append(f"{name}.{field} optional")
+        if schema.get("required") == []:
+            del schema["required"]
+    return changes
+
+
 def normalize(raw: bytes, overrides: dict[str, str]) -> tuple[dict, dict]:
     document = json.loads(raw)
     report: dict[str, object] = {}
@@ -397,6 +435,7 @@ def normalize(raw: bytes, overrides: dict[str, str]) -> tuple[dict, dict]:
     report["danglingRefsRepaired"] = repaired
     report["integerFlagsRetyped"] = retype_integer_flags(document)
     report["nullUnionMembersDropped"] = drop_null_union_members(document)
+    report["clientCompatibility"] = client_compatibility(document)
 
     document["servers"] = [{"url": SERVER_URL, "description": SERVER_DESCRIPTION}]
     report["serverPlaceholderReplaced"] = True

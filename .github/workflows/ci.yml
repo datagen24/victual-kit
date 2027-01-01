@@ -140,5 +140,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test client compatibility across specification versions
+        run: python3 Scripts/test_client_compatibility.py
       - name: Compare vendored specification against upstream
         run: Scripts/update-openapi.py --check

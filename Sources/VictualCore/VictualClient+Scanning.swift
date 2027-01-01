@@ -84,6 +84,8 @@ extension VictualClient {
             switch output {
             case .ok(let response):
                 return LabelResolution(try response.body.json)
+            case .badRequest(let response):
+                throw VictualError.badRequest(message: try? response.body.json.errorMessage)
             case .unauthorized(let response):
                 throw VictualError.from(response)
             case .forbidden(let response):

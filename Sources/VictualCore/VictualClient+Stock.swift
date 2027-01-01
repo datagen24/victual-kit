@@ -24,6 +24,8 @@ extension VictualClient {
             switch output {
             case .ok(let response):
                 return try response.body.json.compactMap(StockSummary.init)
+            case .badRequest(let response):
+                throw VictualError.badRequest(message: try? response.body.json.errorMessage)
             case .unauthorized:
                 throw VictualError.unauthorized
             case .forbidden(let response):
@@ -58,6 +60,8 @@ extension VictualClient {
             switch output {
             case .ok(let response):
                 return VolatileStock(try response.body.json)
+            case .badRequest(let response):
+                throw VictualError.badRequest(message: try? response.body.json.errorMessage)
             case .unauthorized:
                 throw VictualError.unauthorized
             case .forbidden(let response):
@@ -221,6 +225,8 @@ extension VictualClient {
                     throw VictualError.decodingFailed(underlying: MissingChangedTime())
                 }
                 return changed
+            case .badRequest(let response):
+                throw VictualError.badRequest(message: try? response.body.json.errorMessage)
             case .unauthorized:
                 throw VictualError.unauthorized
             case .forbidden(let response):

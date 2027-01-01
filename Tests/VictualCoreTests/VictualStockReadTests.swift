@@ -265,8 +265,9 @@ struct StockReadTests {
     @Test("Capabilities resolve into the gates a UI needs")
     func mapsCapabilities() async throws {
         let body = """
-            {"key_type": "mcp", "read_only": true,
-             "permissions": ["STOCK_VIEW", "STOCK_CONSUME"]}
+            {"key_type":"mcp","read_only":true,"scoped":false,
+             "permissions":["STOCK_CONSUME","STOCK_VIEW"],
+             "user_permissions":["STOCK_CONSUME","STOCK_VIEW"]}
             """
         let client = VictualClient.stubbed(StubTransport(status: 200, json: body))
 
@@ -456,6 +457,19 @@ struct SharedErrorResponseTests {
             try await client.currentStock()
         }
         #expect(error == .serverError(statusCode: 500, message: "boom"))
+    }
+
+    @Test("A JSON 503 preserves the signing key error")
+    func signingKeysUnavailable() async throws {
+        let client = VictualClient.stubbed(StubTransport { _, _, _, _ in
+            (
+                HTTPResponse(status: .init(code: 503), headerFields: [.contentType: "application/json"]),
+                HTTPBody(#"{"error_message":"Signing keys unavailable"}"#)
+            )
+        })
+        await #expect(throws: VictualError.serverError(statusCode: 503, message: "Signing keys unavailable")) {
+            try await client.currentStock()
+        }
     }
 
     @Test("A 503 from the schema gate says the database is unavailable")

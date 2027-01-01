@@ -292,6 +292,16 @@
 					},
 					"403": {
 						"$ref": "#/components/responses/Forbidden"
+					},
+					"400": {
+						"description": "The request supplied incompatible credentials.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApiError"
+								}
+							}
+						}
 					}
 				},
 				"operationId": "getLabelsResolveByCode"
@@ -612,6 +622,16 @@
 					},
 					"403": {
 						"$ref": "#/components/responses/Forbidden"
+					},
+					"400": {
+						"description": "The request supplied incompatible credentials.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApiError"
+								}
+							}
+						}
 					}
 				},
 				"operationId": "getSystemInfo"
@@ -652,6 +672,16 @@
 					},
 					"403": {
 						"$ref": "#/components/responses/Forbidden"
+					},
+					"400": {
+						"description": "The request supplied incompatible credentials.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApiError"
+								}
+							}
+						}
 					}
 				},
 				"operationId": "getDatabaseChangedTime"
@@ -2719,6 +2749,16 @@
 					},
 					"403": {
 						"$ref": "#/components/responses/Forbidden"
+					},
+					"400": {
+						"description": "The request supplied incompatible credentials.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApiError"
+								}
+							}
+						}
 					}
 				},
 				"description": "Requires STOCK_VIEW. ",
@@ -3131,6 +3171,16 @@
 					},
 					"403": {
 						"$ref": "#/components/responses/Forbidden"
+					},
+					"400": {
+						"description": "The request supplied incompatible credentials.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ApiError"
+								}
+							}
+						}
 					}
 				},
 				"description": "Requires STOCK_VIEW. ",
@@ -19986,6 +20036,11 @@
 						"schema": {
 							"type": "string",
 							"description": "Human-readable schema or database availability failure, beginning with Victual cannot serve requests."
+						}
+					},
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ApiError"
 						}
 					}
 				}

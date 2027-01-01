@@ -19,7 +19,7 @@ Scripts/update-openapi.py --check    # CI: fail if the artifacts are stale
 
 CI runs `--check` on every pull request and weekly on a schedule, so an upstream change
 surfaces as a failing job rather than as drift. The pinned revision is upstream commit
-`f1247252311ccea9786b66b8cda3c6f1c537d5e9`, the Victual **0.4.4** release (tag `v0.4.4`).
+`883aa5a783262f57793caf0559943930a9bad10e`, the Victual **0.5.3** release (tag `v0.5.3`).
 The document is OpenAPI 3.2.0. swift-openapi-generator 1.13.1, which the package pins,
 accepts that version.
 
@@ -77,6 +77,18 @@ is a no-op today guards against the same defect returning.
    `RefillSettingsUpdate.rule` and `PUT /stock/entry` `shopping_location_id`, and neither
    is called through the generated client. Twenty properties were affected at 0.4.4. They
    are listed under `nullUnionMembersDropped` in `spec-lock.json`.
+
+## Compatibility across server versions
+
+The client still targets Victual 0.5.3. The normalizer records additions for
+[the newer contract](https://github.com/datagen24/victual/issues/1438) under
+`clientCompatibility` in the lock file. Five reads can return 400 for mixed
+credentials. A signing key failure returns 503 with a JSON error. The database
+check uses the same status with a plain text body.
+
+The normalizer keeps each error response that the server already describes.
+When checking a newer specification, it also allows earlier servers to omit
+system information and key scope fields that the newer specification requires.
 
 ## Known upstream issues left in place
 
