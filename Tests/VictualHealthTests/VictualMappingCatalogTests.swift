@@ -54,7 +54,7 @@ struct VictualMappingCatalogTests {
     }
 
     @Test func locationsPreferWhereTheProductIs() async throws {
-        let holding = #"[{"id": 1, "product_id": 17, "amount": 3, "location_id": 6, "location_name": "Organizer"}]"#
+        let holding = #"[{"id": 1, "product_id": 17, "amount": 3, "location_id": 6, "location_name": "Organizer", "location_is_freezer": 0}]"#
         let locations = try await VictualMappingCatalog(client: client(locationsHoldingProduct: holding)).locations(forProduct: 17)
         #expect(locations.map(\.id) == [6])
     }

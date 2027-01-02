@@ -215,8 +215,9 @@ struct CapabilityGateTests {
     func readOnlyKey() async {
         var table = RouteTable()
         table.capabilities = """
-            {"key_type": "mcp", "read_only": true,
-             "permissions": ["STOCK_VIEW", "STOCK_CONSUME", "STOCK_PRICES_VIEW"]}
+            {"key_type":"mcp","read_only":true,"scoped":false,
+             "permissions":["STOCK_CONSUME","STOCK_PRICES_VIEW","STOCK_VIEW"],
+             "user_permissions":["STOCK_CONSUME","STOCK_PRICES_VIEW","STOCK_VIEW"]}
             """
         let (client, _) = testClient(table)
         let gate = CapabilityGate(client: client)
@@ -236,7 +237,11 @@ struct CapabilityGateTests {
     @Test("A missing permission is named in the reason, not just refused")
     func namesTheMissingPermission() async {
         var table = RouteTable()
-        table.capabilities = #"{"key_type":"default","read_only":false,"permissions":["STOCK_VIEW"]}"#
+        table.capabilities = """
+            {"key_type":"default","read_only":false,"scoped":false,
+             "permissions":["STOCK_VIEW"],
+             "user_permissions":["STOCK_VIEW"]}
+            """
         let (client, _) = testClient(table)
         let gate = CapabilityGate(client: client)
 
@@ -250,7 +255,11 @@ struct CapabilityGateTests {
     @Test("An administrator is not locked out by an unexpanded permission list")
     func adminIsHonoured() async {
         var table = RouteTable()
-        table.capabilities = #"{"key_type":"default","read_only":false,"permissions":["ADMIN"]}"#
+        table.capabilities = """
+            {"key_type":"default","read_only":false,"scoped":false,
+             "permissions":["ADMIN"],
+             "user_permissions":["ADMIN"]}
+            """
         let (client, _) = testClient(table)
         let gate = CapabilityGate(client: client)
 
@@ -301,8 +310,9 @@ struct CapabilityGateTests {
     func undoNeedsStockEdit() async {
         var table = RouteTable()
         table.capabilities = """
-            {"key_type":"default","read_only":false,
-             "permissions":["STOCK_VIEW","STOCK_CONSUME","STOCK_OPEN"]}
+            {"key_type":"default","read_only":false,"scoped":false,
+             "permissions":["STOCK_CONSUME","STOCK_OPEN","STOCK_VIEW"],
+             "user_permissions":["STOCK_CONSUME","STOCK_OPEN","STOCK_VIEW"]}
             """
         let (client, _) = testClient(table)
         let gate = CapabilityGate(client: client)
@@ -320,8 +330,9 @@ struct CapabilityGateTests {
     func noUndoForAKeyThatCannotUndo() async {
         var table = RouteTable()
         table.capabilities = """
-            {"key_type":"default","read_only":false,
-             "permissions":["STOCK_VIEW","STOCK_CONSUME"]}
+            {"key_type":"default","read_only":false,"scoped":false,
+             "permissions":["STOCK_CONSUME","STOCK_VIEW"],
+             "user_permissions":["STOCK_CONSUME","STOCK_VIEW"]}
             """
         let (client, _) = testClient(table)
         let gate = CapabilityGate(client: client)

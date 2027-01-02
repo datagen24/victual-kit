@@ -4,8 +4,8 @@
   "upstreamPath": "victual.openapi.json",
   "upstreamCommit": "883aa5a783262f57793caf0559943930a9bad10e",
   "upstreamSha256": "967506bee2e40866fe9ae77548bc6b076ef62b6db6e238cb5a88b0747e9d4580",
-  "generatedSha256": "4c8fc1c3ca7e8805d1dc0499e4bfb96f5b33f89a9738a3edfcbaa6c52e636a5f",
-  "syncedAt": "2026-10-23T12:02:11Z",
+  "generatedSha256": "d1682b13773554af99f9c99c3feb24d280479ba5a599d91b2cbcbbfbe485ca5d",
+  "syncedAt": "2027-01-01T23:36:17Z",
   "normalizations": {
     "pathsRewritten": 0,
     "operationIdsAssigned": 170,
@@ -35,6 +35,14 @@
       "components/schemas/RefillDetail/open_order",
       "components/schemas/RefillDetail/explicit_date",
       "components/schemas/RefillSettingsUpdate/rule"
+    ],
+    "clientCompatibility": [
+      "GET /system/info 400",
+      "GET /system/db-changed-time 400",
+      "GET /stock 400",
+      "GET /stock/volatile 400",
+      "GET /labels/resolve/{code} 400",
+      "SchemaUnavailable application/json"
     ],
     "serverPlaceholderReplaced": true,
     "upstreamIssuesLeftInPlace": []

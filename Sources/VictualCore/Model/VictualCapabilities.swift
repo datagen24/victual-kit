@@ -19,7 +19,8 @@ public struct VictualCapabilities: Hashable, Sendable {
     /// Whether the key refuses every write, whatever the permissions say.
     public var isReadOnly: Bool
 
-    /// The acting user's resolved permission names.
+    /// The permissions available to this credential. A scoped key can have
+    /// fewer permissions than its owner.
     public var permissions: Set<String>
 
     public init(keyType: String? = nil, isReadOnly: Bool = false, permissions: Set<String> = []) {

@@ -192,13 +192,13 @@ struct StockStoreTests {
     private var groupedTable: RouteTable {
         var table = populated
         table.productGroupsResolved = """
-            [{"ancestor_product_group_id":1,"descendant_product_group_id":1,"depth":0,"path":"Dairy"},
-             {"ancestor_product_group_id":4,"descendant_product_group_id":4,"depth":0,"path":"Bakery"},
-             {"ancestor_product_group_id":2,"descendant_product_group_id":2,"depth":0,"path":"Dairy / Cheese"},
-             {"ancestor_product_group_id":3,"descendant_product_group_id":3,"depth":0,"path":"Dairy / Cheese / Hard"},
-             {"ancestor_product_group_id":1,"descendant_product_group_id":2,"depth":1,"path":"Dairy / Cheese"},
-             {"ancestor_product_group_id":2,"descendant_product_group_id":3,"depth":1,"path":"Dairy / Cheese / Hard"},
-             {"ancestor_product_group_id":1,"descendant_product_group_id":3,"depth":2,"path":"Dairy / Cheese / Hard"}]
+            [{"id":1,"ancestor_product_group_id":1,"descendant_product_group_id":1,"depth":0,"path":"Dairy"},
+             {"id":1,"ancestor_product_group_id":4,"descendant_product_group_id":4,"depth":0,"path":"Bakery"},
+             {"id":1,"ancestor_product_group_id":2,"descendant_product_group_id":2,"depth":0,"path":"Dairy / Cheese"},
+             {"id":1,"ancestor_product_group_id":3,"descendant_product_group_id":3,"depth":0,"path":"Dairy / Cheese / Hard"},
+             {"id":1,"ancestor_product_group_id":1,"descendant_product_group_id":2,"depth":1,"path":"Dairy / Cheese"},
+             {"id":1,"ancestor_product_group_id":2,"descendant_product_group_id":3,"depth":1,"path":"Dairy / Cheese / Hard"},
+             {"id":1,"ancestor_product_group_id":1,"descendant_product_group_id":3,"depth":2,"path":"Dairy / Cheese / Hard"}]
             """
         table.stock = """
             [{"product_id": 10, "amount": 1, "product": {"id": 10, "name": "Milk", "product_group_id": 1}},

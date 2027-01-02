@@ -37,16 +37,12 @@ extension VictualError {
         .serverError(statusCode: 500, message: try? response.body.json.errorMessage)
     }
 
-    /// `503`: the schema-version gate refused the request before routing,
-    /// because the database could not be queried or its migrations do not
-    /// match the running code.
-    ///
-    /// The plain-text body says which, but reading it is asynchronous and the
-    /// wrappers unwrap synchronously, so the message is the document's own
-    /// account of this response. A 503 that is not this one -- a reverse proxy
-    /// with nothing behind it -- keeps the generic wording instead.
+    /// `503`: The OAuth key service sends JSON. The schema gate returns a text stream
+    /// that the synchronous wrappers cannot read.
     static func from(_ response: Components.Responses.SchemaUnavailable) -> VictualError {
-        _ = response
+        if case .json(let body) = response.body {
+            return .serverError(statusCode: 503, message: body.errorMessage)
+        }
         return .serverError(
             statusCode: 503,
             message: "The server's database is unavailable or is being updated. Try again shortly."
