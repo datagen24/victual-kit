@@ -282,6 +282,28 @@ struct StockReadTests {
         #expect(!capabilities.allows(VictualPermission.stockPricesView))
     }
 
+    @Test("A scoped key cannot use its owner's extra permissions")
+    func scopedCapabilities() async throws {
+        let body = """
+            {"key_type":"default","read_only":false,"scoped":true,
+             "permissions":["STOCK_CONSUME"],
+             "user_permissions":["ADMIN","STOCK_CONSUME","STOCK_PRICES_VIEW"]}
+            """
+        let client = VictualClient.stubbed(StubTransport(status: 200, json: body))
+        let capabilities = try await client.capabilities()
+        #expect(capabilities.canWrite(VictualPermission.stockConsume))
+        #expect(!capabilities.allows(VictualPermission.stockPricesView))
+        #expect(!capabilities.allows(VictualPermission.admin))
+    }
+
+    @Test("A 0.5.3 response needs no scope fields")
+    func legacyCapabilities() async throws {
+        let body = #"{"key_type":"default","read_only":false,"permissions":["STOCK_CONSUME"]}"#
+        let client = VictualClient.stubbed(StubTransport(status: 200, json: body))
+        let capabilities = try await client.capabilities()
+        #expect(capabilities.canWrite(VictualPermission.stockConsume))
+    }
+
     @Test("A stock-entry read does not name a price in query[] or order")
     func neverSortsByPrice() async throws {
         let transport = StubTransport(status: 200, json: "[]")
